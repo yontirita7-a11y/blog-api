@@ -1,0 +1,107 @@
+openapi: 3.0.0
+info:
+  title: API Blog 
+  description: API de gestion d'un blog pour le TAF INF222 (UY1)
+  version: 1.0.0
+
+servers:
+  - url: http://localhost:3000
+    description: Serveur Local
+
+paths:
+  /api/articles:
+    get:
+      summary: Récupérer tous les articles ou filtrer
+      parameters:
+        - in: query
+          name: categorie
+          schema:
+            type: string
+        - in: query
+          name: auteur
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Succès
+    post:
+      summary: Créer un article
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+                - titre
+                - contenu
+                - auteur
+              properties:
+                titre: { type: string }
+                contenu: { type: string }
+                auteur: { type: string }
+                categorie: { type: string }
+                tags: { type: string }
+      responses:
+        '201':
+          description: Article créé
+
+  /api/articles/search:
+    get:
+      summary: Rechercher un article par texte
+      parameters:
+        - in: query
+          name: query
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Résultats de recherche
+
+  /api/articles/{id}:
+    get:
+      summary: Récupérer un article unique
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Succès
+        '404':
+          description: Non trouvé
+    put:
+      summary: Modifier un article
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                titre: { type: string }
+                contenu: { type: string }
+                categorie: { type: string }
+                tags: { type: string }
+      responses:
+        '200':
+          description: Mis à jour
+    delete:
+      summary: Supprimer un article
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Supprimé

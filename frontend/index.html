@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Blog — Yonti Tsayem</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :not(:defined) { display: none; }
+        :root {
+            --primary: #ec4899; 
+            --primary-hover: #db2777;
+            --bg-gradient: linear-gradient(135deg, #fdf2f8 0%, #f3e8ff 100%); 
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --danger: #f43f5e;
+            --secondary: #8b5cf6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            color: var(--text-main);
+            padding: 2rem 1rem;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        header h1 {
+            font-weight: 800;
+            font-size: 2.5rem;
+            background: linear-gradient(to right, #ec4899, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.5rem;
+        }
+
+        header p { color: var(--text-muted); font-size: 1.05rem; }
+
+        /* Liens rapides pour Swagger et JSON */
+        .quick-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-outline {
+            background: white;
+            color: var(--text-main);
+            border: 1px solid #e2e8f0;
+            padding: 0.6rem 1.2rem;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.02);
+        }
+
+        .btn-outline:hover {
+            transform: translateY(-2px);
+            border-color: var(--primary);
+            color: var(--primary);
+            box-shadow: 0 10px 15px rgba(236, 72, 153, 0.1);
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(236, 72, 153, 0.05);
+            margin-bottom: 2rem;
+            border: 1px solid rgba(236, 72, 153, 0.1);
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #334155;
+        }
+
+        .card-title i { color: var(--primary); }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .form-group { margin-bottom: 1.25rem; }
+        .full-width { grid-column: span 2; }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #475569;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+            font-family: inherit;
+            background: #f8fafc;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.1);
+            background: #fff;
+        }
+
+        button.btn-primary {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 100%;
+        }
+
+        button.btn-primary:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .articles-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .articles-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .article-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 1.5rem;
+            border: 1px solid #f1f5f9;
+            transition: all 0.2s;
+        }
+
+        .article-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(236, 72, 153, 0.05);
+            border-color: rgba(236, 72, 153, 0.2);
+        }
+
+        .article-tag {
+            background: #fdf2f8;
+            color: #be185d;
+            font-size: 0.75rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 0.75rem;
+        }
+
+        .article-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: #0f172a;
+        }
+
+        .article-content {
+            color: #475569;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .article-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #f8fafc;
+            padding-top: 1rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .delete-btn {
+            background: #fff1f2;
+            color: var(--danger);
+            border: none;
+            padding: 0.5rem;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .delete-btn:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        @media (max-width: 640px) {
+            .form-grid { grid-template-columns: 1fr; }
+            .full-width { grid-column: span 1; }
+            .quick-links { flex-direction: column; align-items: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Mon Blog Web Service</h1>
+        <p>Projet académique INF222 — Travaux Dirigés par Charles Njiosseu</p>
+        <p style="font-weight: bold; color: var(--primary); margin-top: 0.5rem;">Étudiante : Yonti Tsayem</p>
+
+        <div class="quick-links">
+            <a id="lnkSwagger" href="/api-docs" target="_blank" class="btn-outline">
+                <i class="fa-solid fa-book"></i> Voir la documentation Swagger
+            </a>
+            <a id="lnkJson" href="/api/articles" target="_blank" class="btn-outline">
+                <i class="fa-solid fa-code"></i> Exporter les articles (JSON)
+            </a>
+        </div>
+    </header>
+
+    <div class="card">
+        <div class="card-title"><i class="fa-solid fa-heart"></i> Publier une nouvelle note</div>
+        <form id="addForm">
+            <div class="form-grid">
+                <div class="form-group"><label>Titre de l'article</label><input type="text" id="titre" placeholder="Titre" required></div>
+                <div class="form-group"><label>Catégorie</label><input type="text" id="categorie" placeholder="Ex: Backend, Design..." required></div>
+                <div class="form-group full-width"><label>Contenu</label><textarea id="contenu" placeholder="Exprimez-vous ici..." required></textarea></div>
+                <div class="form-group"><label>Auteur</label><input type="text" id="auteur" value="Yonti Tsayem" required></div>
+                <div class="form-group"><label>Mots-clés</label><input type="text" id="tags" placeholder="Ex: api, frontend"></div>
+            </div>
+            <button type="submit" class="btn-primary"><i class="fa-solid fa-wand-magic-sparkles"></i> Publier l'article</button>
+        </form>
+    </div>
+
+    <div class="card">
+        <div class="articles-header">
+            <div class="card-title" style="margin-bottom: 0;"><i class="fa-solid fa-sparkles"></i> Flux du Blog</div>
+            <span id="articleCount" style="font-size: 0.9rem; color: var(--text-muted);">0 article(s)</span>
+        </div>
+        <div id="articlesList" class="articles-list"></div>
+    </div>
+</div>
+
+<script>
+    // Configuration dynamique des liens pour fonctionner sur Render et en local (Port 5000)
+    const baseOrigin = window.location.origin;
+    const API_URL = baseOrigin + "/api/articles";
+
+    document.getElementById("lnkSwagger").href = baseOrigin + "/api-docs";
+    document.getElementById("lnkJson").href = baseOrigin + "/api/articles";
+
+    async function fetchArticles() {
+        const listContainer = document.getElementById('articlesList');
+        listContainer.innerHTML = '<p style="text-align: center; color: #64748b;"><i class="fa-solid fa-spinner fa-spin"></i> Récupération des articles...</p>';
+
+        try {
+            const res = await fetch(API_URL);
+            const data = await res.json();
+            
+            listContainer.innerHTML = "";
+            document.getElementById('articleCount').innerText = `${data.articles.length} article(s)`;
+
+            if (data.articles.length === 0) {
+                listContainer.innerHTML = '<p style="text-align: center;">Aucun article publié pour le moment.</p>';
+                return;
+            }
+
+            data.articles.forEach(article => {
+                listContainer.innerHTML += `
+                    <div class="article-card">
+                        <span class="article-tag"><i class="fa-solid fa-bookmark"></i> ${article.categorie || 'Général'}</span>
+                        <h3 class="article-title">${article.titre}</h3>
+                        <p class="article-content">${article.contenu}</p>
+                        <div class="article-footer">
+                            <div><i class="fa-solid fa-user-circle"></i> <b>${article.auteur}</b> <span style="margin-left: 1rem;"><i class="fa-solid fa-calendar"></i> ${article.date}</span></div>
+                            <button class="delete-btn" onclick="deleteArticle('${article._id}')"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </div>
+                `;
+            });
+        } catch (error) {
+            listContainer.innerHTML = '<p style="text-align: center; color: #f43f5e;">Erreur de connexion serveur.</p>';
+        }
+    }
+
+    document.getElementById('addForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const titre = document.getElementById('titre').value;
+        const contenu = document.getElementById('contenu').value;
+        const auteur = document.getElementById('auteur').value;
+        const categorie = document.getElementById('categorie').value;
+        const tags = document.getElementById('tags').value;
+
+        await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ titre, contenu, auteur, categorie, tags })
+        });
+
+        document.getElementById('titre').value = "";
+        document.getElementById('contenu').value = "";
+        document.getElementById('categorie').value = "";
+        document.getElementById('tags').value = "";
+
+        fetchArticles();
+    });
+
+    async function deleteArticle(id) {
+        if(confirm("Supprimer cet article ?")) {
+            await fetch(`${API_URL}/${id}`, { method: 'DELETE' });
+            fetchArticles();
+        }
+    }
+
+    fetchArticles();
+</script>
+</body>
+</html>
